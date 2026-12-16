@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PedidoAI: pizzaria digital acessível com assistente seguro.">
+  <title>PedidoAI | Pizzaria digital</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo principal</a>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Navegação principal">
+      <a class="brand" href="#inicio" aria-label="PedidoAI, início">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <span>PedidoAI</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+        <span class="sr-only">Abrir menu</span>
+        <span aria-hidden="true">☰</span>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="#cardapio">Cardápio</a>
+        <a href="#assistente">Assistente</a>
+        <a href="#pedidos">Meus pedidos</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Pizzaria digital com atendimento responsável</p>
+          <h1>Escolha sua pizza sem complicação.</h1>
+          <p class="hero-copy">Consulte ingredientes, monte o pedido e acompanhe tudo em uma interface clara. O assistente usa apenas o cardápio publicado e o servidor valida qualquer ação.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#cardapio">Ver cardápio</a>
+            <a class="button secondary" href="#assistente">Falar com o assistente</a>
+          </div>
+          <ul class="trust-list" aria-label="Compromissos do serviço">
+            <li>Preços transparentes</li>
+            <li>Resposta segura</li>
+            <li>Interface acessível</li>
+          </ul>
+        </div>
+        <div class="hero-card" aria-label="Destaque do cardápio">
+          <div class="pizza-visual" aria-hidden="true">🍕</div>
+          <p class="tag">Mais pedida</p>
+          <h2>Margherita</h2>
+          <p>Molho de tomate, muçarela e manjericão.</p>
+          <strong>R$ 39,90</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cardapio" aria-labelledby="titulo-cardapio">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Cardápio</p>
+            <h2 id="titulo-cardapio">Sabores disponíveis</h2>
+          </div>
+          <p>Escolha a quantidade e adicione o item. O total é calculado pelo servidor.</p>
+        </div>
+        <div id="menu-status" class="status" role="status">Carregando cardápio…</div>
+        <div id="menu-grid" class="menu-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="assistente" aria-labelledby="titulo-assistente">
+      <div class="container assistant-layout">
+        <div>
+          <p class="eyebrow">Assistente virtual</p>
+          <h2 id="titulo-assistente">Pergunte antes de pedir</h2>
+          <p>Consulte sabores, preços e ingredientes. Se a pergunta estiver ambígua ou fora do cardápio, o assistente informa a limitação em vez de inventar.</p>
+          <div class="safety-note">
+            <strong>Como suas ações são protegidas</strong>
+            <p>O modelo apenas sugere. O servidor verifica o cliente, o pedido e os limites antes de alterar qualquer dado.</p>
+          </div>
+        </div>
+        <div class="chat-card">
+          <div id="chat-log" class="chat-log" role="log" aria-live="polite" aria-label="Conversa com o assistente">
+            <div class="message assistant-message">
+              Olá! Posso informar sabores, preços e ingredientes. O que você gostaria de saber?
+            </div>
+          </div>
+          <form id="chat-form" class="chat-form">
+            <label for="chat-input">Sua pergunta</label>
+            <div class="input-row">
+              <input id="chat-input" name="mensagem" type="text" maxlength="2000" autocomplete="off" placeholder="Ex.: Quanto custa a Margherita?" required>
+              <button class="button primary" type="submit">Enviar</button>
+            </div>
+            <p class="field-hint">Não compartilhe dados pessoais ou informações de pagamento.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pedidos" aria-labelledby="titulo-pedidos">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Acompanhamento</p>
+            <h2 id="titulo-pedidos">Meus pedidos</h2>
+          </div>
+          <button id="refresh-orders" class="button secondary" type="button">Atualizar pedidos</button>
+        </div>
+        <div id="orders-status" class="status" role="status">Carregando pedidos…</div>
+        <div id="orders-list" class="orders-list" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="quality-strip" aria-labelledby="titulo-qualidade">
+      <div class="container quality-grid">
+        <div>
+          <p class="eyebrow">Qualidade observável</p>
+          <h2 id="titulo-qualidade">O serviço informa seu estado</h2>
+        </div>
+        <div class="quality-item"><strong>Disponibilidade</strong><span>Health checks separados para vida e prontidão.</span></div>
+        <div class="quality-item"><strong>Recuperação</strong><span>Mensagens orientam nova tentativa após falha temporária.</span></div>
+        <div class="quality-item"><strong>Segurança do LLM</strong><span>Saída tratada como texto e ações validadas no servidor.</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <p><strong>PedidoAI</strong> — projeto acadêmico de testes não funcionais.</p>
+      <a href="/docs">Documentação da API</a>
+    </div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
+
